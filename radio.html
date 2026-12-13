@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kibando Radio - Live</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #000;
+            color: white;
+        }
+
+        header {
+            background: #25D366;
+            color: black;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        header p {
+            font-size: 13px;
+        }
+
+        /* CHRISTMAS BAR */
+
+        .christmas-bar {
+            background: linear-gradient(90deg, #ff0000, #008000, #ff0000);
+            color: white;
+            padding: 10px;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .christmas-text {
+            display: inline-block;
+            animation: flow 15s linear infinite;
+        }
+
+        @keyframes flow {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        /* SNOW */
+
+        .snow {
+            position: fixed;
+            top: -20px;
+            z-index: 200;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* CONTACT BAR */
+
+        .contact-bar {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            padding: 10px;
+            background: #0a3d3a;
+            flex-wrap: wrap;
+        }
+
+        .contact-bar a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .wa-btn { background: #25D366; }
+        .tg-btn { background: #0088cc; }
+        .fb-btn { background: #1877F2; }
+        .tt-btn { background: #000; border: 1px solid white; }
+
+        /* TOP NAV - LINK TO TV PAGE */
+
+        .top-nav {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            justify-content: center;
+            background: #111;
+        }
+
+        .top-nav a {
+            flex: 1;
+            max-width: 220px;
+            text-align: center;
+            padding: 14px;
+            border-radius: 25px;
+            font-weight: 900;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-tv {
+            background: #ffcc00;
+            color: black;
+        }
+
+        .nav-radio {
+            background: #25D366;
+            color: white;
+            outline: 3px solid white;
+        }
+
+        /* PLAYER */
+
+        .player-box {
+            background: #0a2a1a;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #nowRadio {
+            text-align: center;
+            margin-top: 8px;
+            font-weight: bold;
+            color: #25D366;
+            font-size: 16px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .controls button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-play { background: #25D366; color: white; }
+        .btn-stop { background: red; color: white; }
+
+        /* SEARCH */
+
+        .search {
+            padding: 12px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 12px;
+            white-space: nowrap;
+        }
+
+        .cat-btn {
+            background: #222;
+            color: white;
+            border: 1px solid #444;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .cat-btn.active {
+            background: #25D366;
+            color: white;
+            font-weight: bold;
+        }
+
+        .count {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        /* RADIO GRID */
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .radio-card {
+            background: #0a2a1a;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .radio-card.active {
+            border-color: #25D366;
+            background: #123;
+        }
+
+        .radio-card img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #25D366;
+        }
+
+        .radio-card h3 {
+            font-size: 12px;
+            margin: 6px 0 2px;
+            line-height: 1.2;
+        }
+
+        .radio-card p {
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        .radio-card span {
+            background: #25D366;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .section-title {
+            padding: 15px 12px 5px;
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffcc00;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0a3d3a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .donate-btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 8px;
+        }
+
+        .float-wa {
+            position: fixed;
+            bottom: 20px;
+            right: 15px;
+            background: #25D366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .float-tg {
+            position: fixed;
+            bottom: 20px;
+            left: 15px;
+            background: #0088cc;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SNOW -->
+
+    <div class="snow" style="left:5%; animation-duration:4s; font-size:20px;">❄️</div>
+    <div class="snow" style="left:40%; animation-duration:5s; font-size:24px;">🎄</div>
+    <div class="snow" style="left:80%; animation-duration:4s; font-size:22px;">🎅</div>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>📻 KIBANDO RADIO</h1>
+        <p>Top Uganda Radio - Gospel + Music + Regions</p>
+        <p>Revolunazing You Digital Experience</p>
+    </header>
+
+    <!-- CHRISTMAS BAR -->
+
+    <div class="christmas-bar">
+        <div class="christmas-text">
+            🎄 MERRY CHRISTMAS & HAPPY NEW YEAR 2027 🎆 From Kibando Tech Community ❤️ Thank You For Supporting Us!
+        </div>
+    </div>
+
+    <!-- CONTACT BAR -->
+
+    <div class="contact-bar">
+        <a class="wa-btn" href="https://wa.me/256750333233" target="_blank">💬 WhatsApp</a>
+        <a class="tg-btn" href="https://t.me/kibandotech24" target="_blank">✈️ Telegram</a>
+        <a class="fb-btn" href="">📘 Facebook</a>
+        <a class="tt-btn" href="">🎵 TikTok</a>
+    </div>
+
+    <!-- TOP NAV - LINK TO TV PAGE -->
+
+    <div class="top-nav">
+        <a class="nav-tv" href="index.html">← 📺 BACK TO TV</a>
+        <a class="nav-radio" href="radio.html">📻 KIBANDO RADIO</a>
+    </div>
+
+    <!-- RADIO PLAYER -->
+
+    <div class="player-box">
+
+        <div style="font-size:50px;">📻</div>
+
+        <div id="nowRadio">📻 Tap a radio below to listen</div>
+
+        <audio id="myAudio" controls></audio>
+
+        <div class="controls">
+            <button class="btn-play" onclick="document.getElementById('myAudio').play()">▶ PLAY RADIO</button>
+            <button class="btn-stop" onclick="stopRadio()">⏹ STOP</button>
+        </div>
+
+        <p style="font-size:12px; color:#aaa; margin-top:8px;">Radio plays while you scroll. Use phone volume.</p>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search">
+        <input type="text" id="searchRadio" placeholder="🔍 Search Radio... e.g. Galaxy, Divine, Bukedde" onkeyup="renderRadios()">
+    </div>
+
+    <!-- CATEGORIES -->
+
+    <div class="categories" id="radioCats">
+        <button class="cat-btn active" onclick="setRegion('All', this)">All Radio</button>
+        <button class="cat-btn" onclick="setRegion('Gospel', this)">⛪ Gospel Radio</button>
+        <button class="cat-btn" onclick="setRegion('Music', this)">🎵 Music Radio</button>
+        <button class="cat-btn" onclick="setRegion('Central', this)">📍 Central</button>
+        <button class="cat-btn" onclick="setRegion('Eastern', this)">📍 Eastern</button>
+        <button class="cat-btn" onclick="setRegion('Northern', this)">📍 Northern</button>
+        <button class="cat-btn" onclick="setRegion('Western', this)">📍 Western</button>
+        <button class="cat-btn" onclick="setRegion('West Nile', this)">📍 West Nile</button>
+        <button class="cat-btn" onclick="setRegion('Karamoja', this)">📍 Karamoja</button>
+    </div>
+
+    <div class="count" id="radioCount"></div>
+
+    <div class="grid" id="radioGrid"></div>
+
+    <!-- GOSPEL SECTION -->
+
+    <div class="section-title">⛪ Gospel Radio - Top Picks</div>
+
+    <div class="grid" id="gospelGrid"></div>
+
+    <!-- MUSIC SECTION -->
+
+    <div class="section-title">🎵 Music Radio - Top Picks</div>
+
+    <div class="grid" id="musicGrid"></div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        🎄 MERRY CHRISTMAS & HAPPY NEW YEAR 2027 🎆<br>
+        From Kibando Tech Community ❤️<br><br>
+
+        © 2026 Kibando Code Academy | Kibando Radio<br>
+        Donate: MTN 0781642405 | Airtel 0750333233 | MoMo Pay 244477<br>
+        Binance: 58878668 | Eversend: Kibandotech<br><br>
+
+        💬 WhatsApp: <a href="https://wa.me/256750333233" style="color:#25D366; font-weight:bold;">0750333233</a><br>
+        ✈️ Telegram: <a href="https://t.me/kibandotech24" style="color:#00aaff; font-weight:bold;">@kibandotech24</a><br><br>
+
+        <a class="donate-btn" href="https://wa.me/256781642405">❤️ Donate To Support Us</a><br><br>
+
+        <a href="index.html" style="color:#ffcc00; font-weight:bold; font-size:16px;">← Back To Kibando TV</a>
+    </footer>
+
+    <!-- FLOAT BUTTONS -->
+
+    <a class="float-wa" href="https://wa.me/256750333233" target="_blank">💬</a>
+    <a class="float-tg" href="https://t.me/kibandotech24" target="_blank">✈️</a>
+
+    <script>
+
+        var audio = document.getElementById('myAudio');
+        var currentRegion = 'All';
+
+        // RADIO LIST - TOP PER REGION + GOSPEL + MUSIC
+
+        const RADIOS = [
+
+            // GOSPEL - 10 - INCLUDING DIVINE WATERS
+
+            { name: "Divine Waters Ministries Radio", region: "Gospel", link: "https://stream.zeno.fm/7wc9kd6c6nhvv" },
+
+            { name: "Uganda Gospel Radio", region: "Gospel", link: "https://stream.zeno.fm/6jkihekmzt2vv" },
+
+            { name: "Voice of Gospel FM Lira", region: "Gospel", link: "https://stream.zeno.fm/0aocghch8jptv" },
+
+            { name: "Grace FM", region: "Gospel", link: "https://stream.zeno.fm/qoktr3kqyvdtv" },
+
+            { name: "102.6 Hope Radio", region: "Gospel", link: "https://stream.zeno.fm/t4598wzxfkhvv" },
+
+            { name: "Faith Radio 90.5", region: "Gospel", link: "https://stream.zeno.fm/pmwo8wvntemvv" },
+
+            { name: "Christ Love Radio", region: "Gospel", link: "https://stream.zeno.fm/orioba9siustv" },
+
+            { name: "Jubilee Radio", region: "Gospel", link: "https://stream.zeno.fm/wxhcqp2k07zuv" },
+
+            { name: "Radio Maria Uganda", region: "Gospel", link: "http://dreamsiteradiocp.com:8052/stream" },
+
+            { name: "Answar Quran Radio", region: "Gospel", link: "https://stream.zeno.fm/2twxmp85fc9uv" },
+
+            // MUSIC - 10
+
+            { name: "Galaxy FM", region: "Music", link: "https://stream.zeno.fm/ahtmyttw5mftv" },
+
+            { name: "Capital FM 91.3", region: "Music", link: "http://capitalfm.cloudrad.io/stream" },
+
+            { name: "Sanyu FM 88.2", region: "Music", link: "http://s44.myradiostream.com:8138/stream" },
+
+            { name: "Next Radio", region: "Music", link: "https://stream.zeno.fm/lbca7zintcnuv" },
+
+            { name: "Bukedde FM 100.5", region: "Music", link: "https://stream.hydeinnovations.com:2020/stream/bukeddefm/stream" },
+
+            { name: "Akaboozi FM 87.9", region: "Music", link: "http://162.244.80.52:8732/stream.mp3" },
+
+            { name: "Radio Simba", region: "Music", link: "https://www.radiosimba.ug/stream" },
+
+            { name: "CBS FM 89.2", region: "Music", link: "http://s5.voscast.com:9904/EMMANDUSO" },
+
+            { name: "Afromusic Radio", region: "Music", link: "https://stream.zeno.fm/6u5mrfc98a0uv" },
+
+            { name: "UgaBeat FM", region: "Music", link: "https://stream.zeno.fm/dmlypelviemtv" },
+
+            // CENTRAL - 8 MORE
+
+            { name: "KBS Radio Kampala", region: "Central", link: "https://stream.zeno.fm/zv7gtfnyf79tv" },
+
+            { name: "100.2 Galaxy FM Zzina", region: "Central", link: "https://sc.galaxyfm.co.ug/" },
+
+            { name: "Radio One FM 90", region: "Central", link: "http://radioone.loftuganda.tech/stream" },
+
+            { name: "Kampala Business Radio", region: "Central", link: "https://stream.zeno.fm/u174fsxnx38uv" },
+
+            { name: "Magic FM", region: "Central", link: "https://stream.zeno.fm/v5z690vs1p8uv" },
+
+            { name: "Hot FM Radio", region: "Central", link: "https://stream.zeno.fm/zz7xkqx8qxgvv" },
+
+            { name: "Jambo FM", region: "Central", link: "https://stream.zeno.fm/csm6m7bxfxhvv" },
+
+            { name: "Cool FM Uganda", region: "Central", link: "https://stream.zeno.fm/i1eekifhvoztv" },
+
+            // EASTERN - 10
+
+            { name: "Elgon FM 101.4", region: "Eastern", link: "https://stream.zeno.fm/43sr7vmuhrhvv" },
+
+            { name: "Mbale Radio", region: "Eastern", link: "https://stream.zeno.fm/a3ceasa6cxhvv" },
+
+            { name: "BCU FM Radio", region: "Eastern", link: "https://stream.zeno.fm/6g84x9kxsy8uv" },
+
+            { name: "97FM Delta Radio Soroti", region: "Eastern", link: "https://stream.zeno.fm/70e1ezhf8f0uv" },
+
+            { name: "Teso Kwanza Radio", region: "Eastern", link: "https://stream.zeno.fm/rnjwkzu0fpptv" },
+
+            { name: "Radio Bugwere 97.2", region: "Eastern", link: "https://stream.zeno.fm/o5uo32igksjvv" },
+
+            { name: "Mama Bukedea Radio", region: "Eastern", link: "https://stream.zeno.fm/iapfg2dhlxluv" },
+
+            { name: "Kyapiri FM", region: "Eastern", link: "https://stream.zeno.fm/e149ms8ng48uv" },
+
+            { name: "Kyaka FM", region: "Eastern", link: "https://stream.zeno.fm/3knwlfpjy3fuv" },
+
+            { name: "88.6 Kiira FM", region: "Eastern", link: "https://stream.zeno.fm/ck5nwem10ehvv" },
+
+            // NORTHERN - 10
+
+            { name: "UNITY FM 97.7 Lira", region: "Northern", link: "https://stream.zeno.fm/27hu4m1x768uv" },
+
+            { name: "Voice of Lango FM 88.0", region: "Northern", link: "https://stream.zeno.fm/gbp29ctt6rhvv" },
+
+            { name: "QFM Lira", region: "Northern", link: "https://stream.zeno.fm/5dvfwhru908uv" },
+
+            { name: "Radio Rupiny 95.7", region: "Northern", link: "https://stream.zeno.fm/are8n4rrmchvv" },
+
+            { name: "Mighty Fire FM Kitgum", region: "Northern", link: "https://stream.zeno.fm/gh8yygdb42kuv" },
+
+            { name: "Voice of Gospel FM Lira City", region: "Northern", link: "https://stream.zeno.fm/1r7xnd7whchvv" },
+
+            { name: "Lira City Art FM", region: "Northern", link: "https://stream.zeno.fm/txyu0k53hh0vv" },
+
+            { name: "Dokolo FM", region: "Northern", link: "https://stream.zeno.fm/32gwk4gz5mztv" },
+
+            { name: "Luo Radio", region: "Northern", link: "https://stream.zeno.fm/mfzq08kk8k8uv" },
+
+            { name: "Mega FM Gulu", region: "Northern", link: "https://stream.zeno.fm/26g12npn3uhvv" },
+
+            // WESTERN - 10
+
+            { name: "Voice of Toro", region: "Western", link: "https://stream.zeno.fm/uebga0ac9mzuv" },
+
+            { name: "Rwenzori FM", region: "Western", link: "https://stream.zeno.fm/jvdkav9peaztv" },
+
+            { name: "Radio Ankole 99.3", region: "Western", link: "https://stream.zeno.fm/1xbwo2w1qmavv" },
+
+            { name: "93.8 Life FM Fort Portal", region: "Western", link: "https://stream.zeno.fm/dsj9wagpwpxuv" },
+
+            { name: "BFM Bushenyi", region: "Western", link: "https://stream.zeno.fm/x45oungpilsvv" },
+
+            { name: "Voice of Sheema 90.9", region: "Western", link: "https://stream.zeno.fm/ce0khqwwrf9uv" },
+
+            { name: "KBS Radio Kanungu", region: "Western", link: "https://stream.zeno.fm/zlxwqnpxv72tv" },
+
+            { name: "Focus Radio Kabale", region: "Western", link: "https://stream.zeno.fm/3d87i65bn93uv" },
+
+            { name: "Western Pearl Radio", region: "Western", link: "https://stream.zeno.fm/izhdsqnxeixvv" },
+
+            { name: "Radio Maria Mbarara", region: "Western", link: "https://stream.zeno.fm/8pf5tw7agphvv" },
+
+            // WEST NILE - 6
+
+            { name: "ARUAONE", region: "West Nile", link: "https://stream.zeno.fm/cpnaggybs7zuv" },
+
+            { name: "V.O.L Arua", region: "West Nile", link: "https://stream.zeno.fm/6xhd51x4uc9uv" },
+
+            { name: "Paidha FM", region: "West Nile", link: "https://stream.zeno.fm/myqyk27s5yzuv" },
+
+            { name: "Radio Paidha", region: "West Nile", link: "https://stream.zeno.fm/vv2yvh4gnkhvv" },
+
+            { name: "Metu FM", region: "West Nile", link: "https://stream.zeno.fm/c8hqzwsdqkhvv" },
+
+            { name: "Nile Radio Arua", region: "West Nile", link: "https://stream.zeno.fm/nknacuhvz1zuv" },
+
+            // KARAMOJA - 4
+
+            { name: "Ateker Moroto FM 88.7", region: "Karamoja", link: "https://stream.zeno.fm/ddf9bjyvvm8uv" },
+
+            { name: "Etoil A Karamoja 92.7", region: "Karamoja", link: "https://stream.zeno.fm/96nuwfz5rxhvv" },
+
+            { name: "Karamoja Converse", region: "Karamoja", link: "https://stream.zeno.fm/3c8vf9q3dxhvv" },
+
+            { name: "Karimojong Urban Radio", region: "Karamoja", link: "https://stream.zeno.fm/eb70tr894uhvv" },
+
+        ];
+
+        // MAKE ONE CARD
+
+        function makeCard(r) {
+
+            var div = document.createElement('div');
+            div.className = 'radio-card';
+
+            div.innerHTML = `<img src="https://ui-avatars.com/api/?name=${encodeURIComponent(r.name.substring(0,2))}&background=25D366&color=fff&bold=true&size=120"><h3>${r.name}</h3><p>📍 ${r.region}</p><span>📻 LIVE</span>`;
+
+            div.onclick = () => playRadio(r, div);
+
+            return div;
+        }
+
+        // SET REGION
+
+        function setRegion(region, btn) {
+            currentRegion = region;
+            document.querySelectorAll('#radioCats .cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderRadios();
+        }
+
+        // SHOW RADIOS
+
+        function renderRadios() {
+
+            var grid = document.getElementById('radioGrid');
+            grid.innerHTML = '';
+
+            var search = document.getElementById('searchRadio').value.toLowerCase();
+
+            var filtered = RADIOS.filter(r => {
+                var matchRegion = (currentRegion === 'All' || r.region === currentRegion);
+                var matchSearch = r.name.toLowerCase().includes(search);
+                return matchRegion && matchSearch;
+            });
+
+            document.getElementById('radioCount').innerText = "Showing " + filtered.length + " / " + RADIOS.length + " Radio - " + currentRegion;
+
+            filtered.forEach(r => grid.appendChild(makeCard(r)));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p style="grid-column:1/4; text-align:center; padding:20px;">No radio found 😢</p>';
+            }
+
+            // Gospel Section
+
+            var gGrid = document.getElementById('gospelGrid');
+            gGrid.innerHTML = '';
+            RADIOS.filter(r => r.region === 'Gospel').forEach(r => gGrid.appendChild(makeCard(r)));
+
+            // Music Section
+
+            var mGrid = document.getElementById('musicGrid');
+            mGrid.innerHTML = '';
+            RADIOS.filter(r => r.region === 'Music').forEach(r => mGrid.appendChild(makeCard(r)));
+
+        }
+
+        // PLAY RADIO
+
+        function playRadio(r, el) {
+
+            document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+
+            document.getElementById('nowRadio').innerText = "📻 Now Playing: " + r.name + " - " + r.region;
+
+            audio.src = r.link;
+            audio.play().catch(() => {});
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // STOP RADIO
+
+        function stopRadio() {
+            audio.pause();
+            audio.removeAttribute('src');
+            audio.load();
+            document.getElementById('nowRadio').innerText = "📻 Tap a radio below to listen";
+        }
+
+        renderRadios();
+
+    </script>
+
+</body>
+</html>
