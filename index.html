@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kibando TV - Live</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #000;
+            color: white;
+        }
+
+        header {
+            background: #ffcc00;
+            color: black;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        header p {
+            font-size: 13px;
+        }
+
+        /* CHRISTMAS BAR */
+
+        .christmas-bar {
+            background: linear-gradient(90deg, #ff0000, #008000, #ff0000);
+            color: white;
+            padding: 10px;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .christmas-text {
+            display: inline-block;
+            animation: flow 15s linear infinite;
+        }
+
+        @keyframes flow {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        /* SNOW */
+
+        .snow {
+            position: fixed;
+            top: -20px;
+            z-index: 200;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* CONTACT BAR */
+
+        .contact-bar {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            padding: 10px;
+            background: #0a3d3a;
+            flex-wrap: wrap;
+        }
+
+        .contact-bar a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .wa-btn { background: #25D366; }
+        .tg-btn { background: #0088cc; }
+        .fb-btn { background: #1877F2; }
+        .tt-btn { background: #000; border: 1px solid white; }
+
+        /* TOP NAV - LINK TO RADIO */
+
+        .top-nav {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            justify-content: center;
+            background: #111;
+        }
+
+        .top-nav a {
+            flex: 1;
+            max-width: 220px;
+            text-align: center;
+            padding: 14px;
+            border-radius: 25px;
+            font-weight: 900;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-tv {
+            background: #ffcc00;
+            color: black;
+            outline: 3px solid white;
+        }
+
+        .nav-radio {
+            background: #25D366;
+            color: white;
+        }
+
+        /* LIVE SCORES - SLOW */
+
+        .ticker-box {
+            background: #111;
+            border-bottom: 2px solid #ffcc00;
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: bold;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-text {
+            display: inline-block;
+            animation: tickerSlow 60s linear infinite;
+            color: #ffcc00;
+            padding-left: 100%;
+        }
+
+        @keyframes tickerSlow {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        .ticker-text span {
+            color: white;
+            margin-right: 30px;
+        }
+
+        /* PLAYER */
+
+        .player-box {
+            background: #111;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        video {
+            width: 100%;
+            height: 230px;
+            background: black;
+            border-radius: 10px;
+        }
+
+        #nowPlaying {
+            text-align: center;
+            margin-top: 8px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .controls button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-play { background: #2ecc71; color: white; }
+        .btn-stop { background: red; color: white; }
+        .btn-full { background: #ffcc00; color: black; }
+
+        /* REQUEST + FAVOURITES */
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .action-row button,
+        .action-row a {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .request-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .fav-btn {
+            background: #ffcc00;
+            color: black;
+        }
+
+        /* SEARCH */
+
+        .search {
+            padding: 12px 12px 5px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 12px;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            background: #222;
+            color: white;
+            border: 1px solid #444;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .cat-btn.active {
+            background: #ffcc00;
+            color: black;
+            font-weight: bold;
+            border-color: #ffcc00;
+        }
+
+        .count {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            padding: 2px 0 5px;
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+            padding: 15px 12px 5px;
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffcc00;
+        }
+
+        /* CHANNEL GRID */
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .channel {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .channel.active {
+            border-color: #ffcc00;
+            background: #333;
+        }
+
+        .channel img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            border: 2px solid #333;
+        }
+
+        .channel h3 {
+            font-size: 12px;
+            margin: 6px 0 2px;
+            line-height: 1.2;
+        }
+
+        .channel p {
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        .channel span {
+            background: red;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0a3d3a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .donate-btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 8px;
+        }
+
+        .float-wa {
+            position: fixed;
+            bottom: 20px;
+            right: 15px;
+            background: #25D366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .float-tg {
+            position: fixed;
+            bottom: 20px;
+            left: 15px;
+            background: #0088cc;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            text-decoration: none;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SNOW -->
+
+    <div class="snow" style="left:5%; animation-duration:4s; font-size:20px;">❄️</div>
+    <div class="snow" style="left:20%; animation-duration:6s; font-size:16px;">❄️</div>
+    <div class="snow" style="left:40%; animation-duration:5s; font-size:24px;">🎄</div>
+    <div class="snow" style="left:60%; animation-duration:7s; font-size:18px;">❄️</div>
+    <div class="snow" style="left:80%; animation-duration:4s; font-size:22px;">🎅</div>
+    <div class="snow" style="left:95%; animation-duration:6s; font-size:16px;">❄️</div>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>📺 KIBANDO TV</h1>
+        <p>Watch Live TV - Free - 35 Channels</p>
+        <p>Revolunazing You Digital Experience</p>
+    </header>
+
+    <!-- CHRISTMAS BAR -->
+
+    <div class="christmas-bar">
+        <div class="christmas-text">
+            🎄 MERRY CHRISTMAS & HAPPY NEW YEAR 2027 🎆 From Kibando Tech Community ❤️ Thank You For Supporting Us!
+        </div>
+    </div>
+
+    <!-- CONTACT BAR -->
+
+    <div class="contact-bar">
+        <a class="wa-btn" href="https://wa.me/256750333233" target="_blank">💬 WhatsApp</a>
+        <a class="tg-btn" href="https://t.me/kibandotech24" target="_blank">✈️ Telegram</a>
+        <a class="fb-btn" href="">📘 Facebook</a>
+        <a class="tt-btn" href="">🎵 TikTok</a>
+    </div>
+
+    <!-- TOP NAV - LINK TO RADIO -->
+
+    <div class="top-nav">
+        <a class="nav-tv" href="index.html">📺 KIBANDO TV</a>
+        <a class="nav-radio" href="radio.html">📻 GO TO RADIO →</a>
+    </div>
+
+    <!-- LIVE SCORES - FIXED FOR MIDNIGHT -->
+
+    <div class="ticker-box">
+
+        <div class="ticker-text" id="liveScoresText">
+
+            ⚽ Loading Live Scores Today... Please wait...
+
+        </div>
+
+    </div>
+
+    <!-- VIDEO PLAYER -->
+
+    <div class="player-box">
+
+        <video id="myVideo" controls autoplay playsinline></video>
+
+        <div id="nowPlaying">▶️ Tap a channel below to watch</div>
+
+        <div class="controls">
+            <button class="btn-play" onclick="document.getElementById('myVideo').play()">▶ PLAY</button>
+            <button class="btn-full" onclick="document.getElementById('myVideo').requestFullscreen()">⛶ FULL</button>
+            <button class="btn-stop" onclick="stopVideo()">⏹ STOP</button>
+        </div>
+
+    </div>
+
+    <!-- REQUEST + FAVOURITES ONLY -->
+
+    <div class="action-row">
+        <a class="request-btn" href="https://wa.me/256750333233?text=Hello%20Kibando%20TV%2C%20please%20add%20this%20channel%3A%20" target="_blank">💬 Request Channel</a>
+        <button class="fav-btn" onclick="showFavourites()">❤️ My Favourites</button>
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search">
+        <input type="text" id="searchBox" placeholder="🔍 Search channel... e.g. Bukedde" onkeyup="filterChannels()">
+    </div>
+
+    <!-- TRENDING NOW -->
+
+    <div class="section-title">🔥 Trending Now - Most Watched</div>
+
+    <div class="grid" id="trendingGrid"></div>
+
+    <!-- FAVOURITES -->
+
+    <div class="section-title">❤️ My Favourites</div>
+
+    <div class="grid" id="favGrid"></div>
+
+    <!-- RECENTLY WATCHED -->
+
+    <div class="section-title">🕒 Recently Watched</div>
+
+    <div class="grid" id="recentGrid"></div>
+
+    <!-- ALL CHANNELS -->
+
+    <div class="section-title">📺 All Channels</div>
+
+    <!-- CATEGORIES -->
+
+    <div class="categories" id="catBar">
+        <button class="cat-btn active" onclick="setCategory('All', this)">All (35)</button>
+        <button class="cat-btn" onclick="setCategory('Uganda', this)">🇺🇬 Uganda</button>
+        <button class="cat-btn" onclick="setCategory('News', this)">📰 News</button>
+        <button class="cat-btn" onclick="setCategory('Sports', this)">⚽ Sports</button>
+        <button class="cat-btn" onclick="setCategory('Movies', this)">🎬 Movies</button>
+        <button class="cat-btn" onclick="setCategory('Kids', this)">👶 Kids</button>
+        <button class="cat-btn" onclick="setCategory('Entertainment', this)">🎭 Entertainment</button>
+        <button class="cat-btn" onclick="setCategory('Gospel', this)">⛪ Gospel</button>
+        <button class="cat-btn" onclick="setCategory('Comedy', this)">😂 Comedy</button>
+        <button class="cat-btn" onclick="setCategory('Music', this)">🎵 Music</button>
+    </div>
+
+    <div class="count" id="countText">Showing 35 channels</div>
+
+    <div class="grid" id="channelGrid"></div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        🎄 MERRY CHRISTMAS & HAPPY NEW YEAR 2027 🎆<br>
+        From Kibando Tech Community ❤️<br><br>
+
+        © 2026 Kibando Code Academy | Kibando TV<br>
+        Donate: MTN 0781642405 | Airtel 0750333233 | MoMo Pay 244477<br>
+        Binance: 58878668 | Eversend: Kibandotech<br><br>
+
+        💬 WhatsApp: <a href="https://wa.me/256750333233" style="color:#25D366; font-weight:bold;">0750333233</a><br>
+        ✈️ Telegram: <a href="https://t.me/kibandotech24" style="color:#00aaff; font-weight:bold;">@kibandotech24</a><br>
+        📘 Facebook: <a href="" style="color:#5ea0ff; font-weight:bold;">Kibando Tech</a><br>
+        🎵 TikTok: <a href="" style="color:white; font-weight:bold;">@kibandotech24</a><br><br>
+
+        <a class="donate-btn" href="https://wa.me/256781642405">❤️ Donate To Support Us</a><br><br>
+
+        <a href="radio.html" style="color:#25D366; font-weight:bold; font-size:16px;">📻 Listen To Radio →</a>
+    </footer>
+
+    <!-- FLOAT BUTTONS -->
+
+    <a class="float-wa" href="https://wa.me/256750333233" target="_blank">💬</a>
+    <a class="float-tg" href="https://t.me/kibandotech24" target="_blank">✈️</a>
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+    <script>
+
+        // YOUR 35 TV CHANNELS
+
+        const CHANNELS = [
+
+            { name: "KBS TV", category: "Uganda", logo: "https://ui-avatars.com/api/?name=KBS&background=FF0000&color=fff&bold=true&size=120", link: "https://kbstv.co.ug/live/abr/master.m3u8" },
+
+            { name: "Wan Luo TV", category: "Uganda", logo: "https://ui-avatars.com/api/?name=LUO&background=FF6600&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/luotv-flussonic/index.m3u8" },
+
+            { name: "Spark TV", category: "Entertainment", logo: "https://ui-avatars.com/api/?name=SPARK&background=FF1493&color=fff&bold=true&size=120", link: "https://ams-2629.antmedia.cloud/LiveApp/streams/spark2026_adaptive.m3u8" },
+
+            { name: "Salt TV", category: "Gospel", logo: "https://ui-avatars.com/api/?name=SALT&background=00BFFF&color=fff&bold=true&size=120", link: "https://live.salttelevision.com/app/stream/abr.m3u8" },
+
+            { name: "TV West", category: "Uganda", logo: "https://ui-avatars.com/api/?name=WEST&background=008000&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/tvwest-flussonic/index.m3u8" },
+
+            { name: "Bukedde TV1", category: "Uganda", logo: "https://ui-avatars.com/api/?name=B1&background=FF0000&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/bukedde1flussonic/index.m3u8" },
+
+            { name: "Bukedde TV2", category: "Uganda", logo: "https://ui-avatars.com/api/?name=B2&background=CC0000&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/bukedde2flussonic/index.m3u8" },
+
+            { name: "BTV", category: "Uganda", logo: "https://ui-avatars.com/api/?name=BTV&background=0000FF&color=fff&bold=true&size=120", link: "https://streamfi-alphadgtl1.zettawiseroutes.com:8181/hls/stream.m3u8" },
+
+            { name: "Afrobeat TV", category: "Music", logo: "https://ui-avatars.com/api/?name=AFRO&background=FFA500&color=000&bold=true&size=120", link: "https://stream.ecable.tv/afrobeats/index.m3u8" },
+
+            { name: "BBC News TV", category: "News", logo: "https://ui-avatars.com/api/?name=BBC&background=BB0000&color=fff&bold=true&size=120", link: "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8" },
+
+            { name: "GOD TV", category: "Gospel", logo: "https://ui-avatars.com/api/?name=GOD&background=FFD700&color=000&bold=true&size=120", link: "https://cdn.pishow.tv/ott/live/1391/master.m3u8" },
+
+            { name: "Great Movie TV", category: "Movies", logo: "https://ui-avatars.com/api/?name=MOVIE&background=111111&color=FFCC00&bold=true&size=120", link: "https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8" },
+
+            { name: "Mr Bean TV", category: "Comedy", logo: "https://ui-avatars.com/api/?name=BEAN&background=8B4513&color=fff&bold=true&size=120", link: "https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8" },
+
+            { name: "Talk Sport TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=TALK&background=00AA00&color=fff&bold=true&size=120", link: "https://tvsen6.aynaott.com/talkSPORT/index.m3u8" },
+
+            { name: "Nickelodeon TV", category: "Kids", logo: "https://ui-avatars.com/api/?name=NICK&background=FF6600&color=fff&bold=true&size=120", link: "http://62.210.114.45:4321/stream/nickelodeonruslithuania/master.m3u8" },
+
+            { name: "Action TV", category: "Movies", logo: "https://ui-avatars.com/api/?name=ACTION&background=CC0000&color=fff&bold=true&size=120", link: "https://jmp2.uk/plu-5dbfeb961b411c00090b52b3.m3u8" },
+
+            { name: "Comedy TV", category: "Comedy", logo: "https://ui-avatars.com/api/?name=COMEDY&background=FFCC00&color=000&bold=true&size=120", link: "https://jmp2.uk/plu-5c363c2411c5ca053f198f97.m3u8" },
+
+            { name: "Movie Night TV", category: "Movies", logo: "https://ui-avatars.com/api/?name=NIGHT&background=111111&color=FFCC00&bold=true&size=120", link: "https://mytime-tcl.amagi.tv/playlist.m3u8" },
+
+            { name: "Movie TV", category: "Movies", logo: "https://ui-avatars.com/api/?name=MOVIE&background=FF0000&color=fff&bold=true&size=120", link: "https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8" },
+
+            { name: "Golf TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=GOLF&background=008000&color=fff&bold=true&size=120", link: "https://dash4.antik.sk/live/test_golf_channel/playlist.m3u8" },
+
+            { name: "NBC TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=NBC&background=0000FF&color=fff&bold=true&size=120", link: "https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008" },
+
+            { name: "Red Bull TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=RED&background=0000AA&color=fff&bold=true&size=120", link: "https://1a3566cb46914c5499fbc86fbc4ac87e.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-932-WORBUKENFAST-WHALETVPLUS/932/whaletvplus/hls/master/playlist.m3u8" },
+
+            { name: "Sky Sport24 TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=SKY24&background=FF0000&color=fff&bold=true&size=120", link: "https://content.uplynk.com/channel/ff809e6d9ec34109abfb333f0d4444b5.m3u8" },
+
+            { name: "W Sport TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=W&background=FF1493&color=fff&bold=true&size=120", link: "http://88.212.7.14/live/wsport_atk/index.m3u8" },
+
+            { name: "Women Sport TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=WOMEN&background=FF69B4&color=fff&bold=true&size=120", link: "https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network.m3u8" },
+
+            { name: "beIN Sports 3", category: "Sports", logo: "https://ui-avatars.com/api/?name=beIN3&background=00AA00&color=fff&bold=true&size=120", link: "http://27.124.71.27/beIN_Sports_3/index.m3u8" },
+
+            { name: "beIN Sports TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=beIN&background=008000&color=fff&bold=true&size=120", link: "http://27.124.71.27/beIN_Sports_2/index.m3u8" },
+
+            { name: "K Sport2 TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=K2&background=FF6600&color=fff&bold=true&size=120", link: "http://27.124.71.27/beIN_Sports_1/index.m3u8" },
+
+            // NEW CHANNELS - SECOND BATCH
+
+            { name: "Family Movie", category: "Movies", logo: "https://ui-avatars.com/api/?name=FAMILY&background=FF6600&color=fff&bold=true&size=120", link: "https://jmp2.uk/plu-5dc3fc6b9133f500099c7d98.m3u8" },
+
+            { name: "K Movie 5", category: "Movies", logo: "https://ui-avatars.com/api/?name=K5&background=CC0000&color=fff&bold=true&size=120", link: "https://jmp2.uk/plu-62ab579258cb950007811aad.m3u8" },
+
+            { name: "K Movie", category: "Movies", logo: "https://ui-avatars.com/api/?name=K&background=000000&color=FFCC00&bold=true&size=120", link: "https://jmp2.uk/plu-6304f8d5ffb61000071ab478.m3u8" },
+
+            { name: "MUN United TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=MUN&background=FF0000&color=fff&bold=true&size=120", link: "https://fastly.live.brightcove.com/6374054671112/eu-west-1/6058004203001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiYXplMnp5LmVncmVzcy55ODN1ZWIiLCJhY2NvdW50X2lkIjoiNjA1ODAwNDIwMzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU4MDA0MjAzMDAxIl0sImp0aSI6IjYzNzQwNTQ2NzExMTIifQ.3FmuTna3DAmY7xlhK5fk6LMrosrtrR5VsU2QOgYO5y4/playlist-hls.m3u8" },
+
+            { name: "Toroo TV", category: "Uganda", logo: "https://ui-avatars.com/api/?name=TOROO&background=008000&color=fff&bold=true&size=120", link: "https://media.hydeinnovations.com/Tooro_TV-srt/index.m3u8" },
+
+            { name: "Glorious TV", category: "Gospel", logo: "https://ui-avatars.com/api/?name=GLORY&background=FFD700&color=000&bold=true&size=120", link: "https://gttv-cdn.cybercdn.live/GTTV/Live/playlist.m3u8" },
+
+            { name: "NTV Uganda", category: "Uganda", logo: "https://ui-avatars.com/api/?name=NTV&background=0000FF&color=fff&bold=true&size=120", link: "https://ntv.co.ug/live-tv" },
+
+        ];
+
+        // TRENDING - TOP 6 MOST WATCHED
+
+        const TRENDING_NAMES = ["Bukedde TV1", "KBS TV", "Spark TV", "Salt TV", "BBC News TV", "beIN Sports TV"];
+
+        var video = document.getElementById('myVideo');
+        var hls;
+        var grid = document.getElementById('channelGrid');
+        var currentCategory = 'All';
+
+        // LIVE SCORES - FIXED FOR MIDNIGHT - UGANDA TIME UTC+3
+
+        function getUgandaDate(offsetDays) {
+
+            // Uganda is UTC + 3
+
+            var now = new Date();
+
+            // Convert to Uganda time
+
+            var ugandaTime = new Date(now.getTime() + (3 * 60 * 60 * 1000) + (offsetDays * 24 * 60 * 60 * 1000));
+
+            var year = ugandaTime.getUTCFullYear();
+
+            var month = String(ugandaTime.getUTCMonth() + 1).padStart(2, '0');
+
+            var day = String(ugandaTime.getUTCDate()).padStart(2, '0');
+
+            return year + month + day;
+        }
+
+        async function loadLiveScores() {
+
+            var box = document.getElementById('liveScoresText');
+
+            // Fetch YESTERDAY + TODAY - So midnight games don't disappear
+
+            var datesToCheck = [getUgandaDate(-1), getUgandaDate(0)];
+
+            try {
+
+                // Leagues - 20 Leagues + Uganda Big League
+
+                var leagues = [
+
+                    'uga.1',
+                    'uga.2',
+                    'eng.1',
+                    'eng.2',
+                    'esp.1',
+                    'ita.1',
+                    'ger.1',
+                    'fra.1',
+                    'ned.1',
+                    'por.1',
+                    'bel.1',
+                    'tur.1',
+                    'sco.1',
+                    'uefa.champions',
+                    'uefa.europa',
+                    'uefa.europa.conf',
+                    'caf.champions',
+                    'caf.confed',
+                    'usa.1',
+                    'bra.1'
+
+                ];
+
+                var allGames = [];
+
+                for (var d = 0; d < datesToCheck.length; d++) {
+
+                    var today = datesToCheck[d];
+
+                    for (var i = 0; i < leagues.length; i++) {
+
+                        var league = leagues[i];
+
+                        // Add ?dates=TODAY so API returns ONLY TODAY games
+
+                        var url = 'https://site.api.espn.com/apis/site/v2/sports/soccer/' + league + '/scoreboard?dates=' + today;
+
+                        var res = await fetch(url);
+                        var data = await res.json();
+
+                        if (data.events) {
+
+                            data.events.forEach(ev => {
+
+                                // ONLY LIVE - SKIP UPCOMING AND FINISHED
+
+                                var state = ev.status.type.state;
+
+                                if (state !== 'in') {
+                                    return;
+                                }
+
+                                var home = ev.competitions[0].competitors[0];
+                                var away = ev.competitions[0].competitors[1];
+
+                                var homeName = home.team.shortDisplayName;
+                                var awayName = away.team.shortDisplayName;
+
+                                var homeScore = home.score || '0';
+                                var awayScore = away.score || '0';
+
+                                var status = ev.status.displayClock || ev.status.type.shortDetail || 'LIVE';
+
+                                var text = '🔴 LIVE: ' + homeName + ' ' + homeScore + ' - ' + awayScore + ' ' + awayName + ' (' + status + ') • ';
+
+                                // Avoid duplicate
+
+                                if (!allGames.includes(text)) {
+                                    allGames.push(text);
+                                }
+                            });
+                        }
+                    }
+                }
+
+                if (allGames.length > 0) {
+                    box.innerHTML = '⚽ LIVE TODAY: <span>' + allGames.join(' ') + '</span>';
+                } else {
+                    box.innerHTML = '⚽ No live games right now • Come back later • Kibando TV';
+                }
+
+            } catch (e) {
+
+                box.innerHTML = '⚽ No live games right now • Come back later • Kibando TV';
+
+            }
+        }
+
+        // Load scores now + Refresh every 30 seconds for live
+
+        loadLiveScores();
+
+        setInterval(loadLiveScores, 30000);
+
+        // GET FAVOURITES FROM PHONE MEMORY
+
+        function getFavs() {
+            try {
+                return JSON.parse(localStorage.getItem('kibando_favs') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function getRecent() {
+            try {
+                return JSON.parse(localStorage.getItem('kibando_recent') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        // MAKE ONE CHANNEL CARD
+
+        function makeCard(ch) {
+
+            var div = document.createElement('div');
+            div.className = 'channel';
+
+            var favs = getFavs();
+            var isFav = favs.includes(ch.name) ? '❤️' : '🤍';
+
+            div.innerHTML = `<button class="heart-btn" onclick="toggleFav(event, '${ch.name}')">${isFav}</button><img src="${ch.logo}"><h3>${ch.name}</h3><p>${ch.category}</p><span>● LIVE</span>`;
+
+            div.onclick = () => playChannel(ch, div);
+
+            return div;
+        }
+
+        // SHOW ALL CHANNELS
+
+        function renderChannels() {
+
+            grid.innerHTML = '';
+
+            var search = document.getElementById('searchBox').value.toLowerCase();
+
+            var filtered = CHANNELS.filter(ch => {
+                var matchCat = (currentCategory === 'All' || ch.category === currentCategory);
+                var matchSearch = ch.name.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById('countText').innerText = "Showing " + filtered.length + " channels" + (currentCategory !== 'All' ? " - " + currentCategory : "");
+
+            filtered.forEach((ch) => {
+                grid.appendChild(makeCard(ch));
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p style="grid-column:1/4; text-align:center; padding:20px;">No channel found 😢</p>';
+            }
+
+            renderExtra();
+        }
+
+        // SHOW TRENDING + FAVS + RECENT
+
+        function renderExtra() {
+
+            // Trending
+
+            var tGrid = document.getElementById('trendingGrid');
+            tGrid.innerHTML = '';
+            CHANNELS.filter(c => TRENDING_NAMES.includes(c.name)).forEach(c => {
+                tGrid.appendChild(makeCard(c));
+            });
+
+            // Favourites
+
+            var fGrid = document.getElementById('favGrid');
+            fGrid.innerHTML = '';
+
+            var favs = getFavs();
+            var favChannels = CHANNELS.filter(c => favs.includes(c.name));
+
+            if (favChannels.length === 0) {
+                fGrid.innerHTML = '<p style="grid-column:1/4; text-align:center; padding:15px; color:#aaa; font-size:13px;">No favourites yet. Tap 🤍 on any channel to save it here ❤️</p>';
+            } else {
+                favChannels.forEach(c => fGrid.appendChild(makeCard(c)));
+            }
+
+            // Recently Watched
+
+            var rGrid = document.getElementById('recentGrid');
+            rGrid.innerHTML = '';
+
+            var recents = getRecent();
+            var recentChannels = [];
+
+            recents.forEach(name => {
+                var found = CHANNELS.find(c => c.name === name);
+                if (found) recentChannels.push(found);
+            });
+
+            if (recentChannels.length === 0) {
+                rGrid.innerHTML = '<p style="grid-column:1/4; text-align:center; padding:15px; color:#aaa; font-size:13px;">You have not watched yet. Tap a channel to start 🕒</p>';
+            } else {
+                recentChannels.forEach(c => rGrid.appendChild(makeCard(c)));
+            }
+        }
+
+        // TOGGLE FAVOURITE
+
+        function toggleFav(e, name) {
+            e.stopPropagation();
+
+            var favs = getFavs();
+
+            if (favs.includes(name)) {
+                favs = favs.filter(f => f !== name);
+            } else {
+                favs.push(name);
+            }
+
+            localStorage.setItem('kibando_favs', JSON.stringify(favs));
+            renderChannels();
+        }
+
+        function showFavourites() {
+            document.getElementById('favGrid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // SET CATEGORY
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderChannels();
+        }
+
+        function filterChannels() {
+            renderChannels();
+        }
+
+        // PLAY CHANNEL + SAVE TO RECENT
+
+        function playChannel(ch, element) {
+
+            document.querySelectorAll('.channel').forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+
+            document.getElementById('nowPlaying').innerText = "▶️ Now Playing: " + ch.name;
+
+            // Save to Recent
+
+            var recents = getRecent();
+            recents = [ch.name, ...recents.filter(r => r !== ch.name)].slice(0, 6);
+            localStorage.setItem('kibando_recent', JSON.stringify(recents));
+
+            if (ch.link.includes('.m3u8')) {
+
+                if (Hls.isSupported()) {
+                    if (hls) hls.destroy();
+                    hls = new Hls();
+                    hls.loadSource(ch.link);
+                    hls.attachMedia(video);
+                    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+                }
+                else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                    video.src = ch.link;
+                    video.play();
+                }
+
+            } else {
+                if (hls) hls.destroy();
+                video.src = ch.link;
+                video.play();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderExtra();
+        }
+
+        // STOP VIDEO
+
+        function stopVideo() {
+            video.pause();
+            if (hls) hls.destroy();
+            video.removeAttribute('src');
+            video.load();
+            document.getElementById('nowPlaying').innerText = "⏹ Stopped";
+        }
+
+        renderChannels();
+
+    </script>
+
+</body>
+</html>
