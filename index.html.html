@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kibando TV </title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0a1628;
+            color: white;
+        }
+
+        /* ===== MOVING TEXT ON TOP ===== */
+
+        .moving-top {
+            background: linear-gradient(90deg, #0072ff, #00c6ff, #0072ff);
+            color: white;
+            padding: 9px;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: 900;
+            font-size: 13px;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .moving-text {
+            display: inline-block;
+            animation: moveTop 20s linear infinite;
+        }
+
+        @keyframes moveTop {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        /* ===== DSTV HEADER ===== */
+
+        .dstv-header {
+            background: #001a3a;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #00a9e0;
+            position: sticky;
+            top: 34px;
+            z-index: 400;
+        }
+
+        .dstv-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dstv-icon {
+            background: #00a9e0;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 900;
+        }
+
+        .dstv-logo h1 {
+            font-size: 21px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .dstv-logo h1 span {
+            color: #00a9e0;
+        }
+
+        .dstv-logo p {
+            font-size: 10px;
+            color: #aaa;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        .dstv-right {
+            text-align: right;
+        }
+
+        .dstv-right .time-box {
+            background: #00a9e0;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .dstv-right p {
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+
+        /* ===== DSTV NAV TABS ===== */
+
+        .dstv-nav {
+            display: flex;
+            background: #001a3a;
+            padding: 10px 12px;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .dstv-nav::-webkit-scrollbar { display: none; }
+
+        .dstv-nav button {
+            background: #0a2a4d;
+            color: white;
+            border: 1px solid #1a4a7a;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .dstv-nav button.active {
+            background: #00a9e0;
+            border-color: #00a9e0;
+        }
+
+        /* ===== HERO - NOW SHOWING LIKE DSTV ===== */
+
+        .dstv-hero {
+            background: linear-gradient(135deg, #003a6e, #001a3a);
+            margin: 12px;
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid #00a9e0;
+        }
+
+        .dstv-hero small {
+            background: #ff0000;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .dstv-hero h2 {
+            font-size: 24px;
+            font-weight: 900;
+            margin: 10px 0 5px;
+        }
+
+        .dstv-hero p {
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .hero-buttons button,
+        .hero-buttons a {
+            flex: 1;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 900;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .btn-blue {
+            background: #00a9e0;
+            color: white;
+        }
+
+        .btn-white-dstv {
+            background: white;
+            color: #001a3a;
+        }
+
+        /* ===== LIVE SCORES ===== */
+
+        .ticker-box {
+            background: #001a3a;
+            padding: 10px;
+            overflow: hidden;
+            white-space: nowrap;
+            border-top: 1px solid #1a4a7a;
+            border-bottom: 1px solid #1a4a7a;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .ticker-text {
+            display: inline-block;
+            animation: tickerSlow 60s linear infinite;
+            color: #00c6ff;
+            padding-left: 100%;
+        }
+
+        @keyframes tickerSlow {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        .ticker-text span {
+            color: white;
+            margin-right: 30px;
+        }
+
+        /* ===== PLAYER - DSTV STYLE ===== */
+
+        .player-wrap {
+            padding: 12px;
+            position: sticky;
+            top: 108px;
+            z-index: 100;
+            background: #0a1628;
+        }
+
+        .player-card {
+            background: #001a3a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #00a9e0;
+        }
+
+        video {
+            width: 100%;
+            height: 240px;
+            background: black;
+        }
+
+        .epg-box {
+            padding: 12px;
+            background: #001a3a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .epg-box h3 {
+            font-size: 16px;
+        }
+
+        .epg-box p {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 2px;
+        }
+
+        .epg-ch {
+            background: #00a9e0;
+            color: white;
+            font-weight: 900;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+            min-width: 55px;
+        }
+
+        .player-btns {
+            display: flex;
+            gap: 8px;
+            padding: 0 12px 12px;
+            background: #001a3a;
+        }
+
+        .player-btns button {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-play-dstv { background: #00a9e0; color: white; }
+        .btn-full-dstv { background: #0a2a4d; color: white; border: 1px solid #1a4a7a; }
+        .btn-stop-dstv { background: #ff2222; color: white; }
+
+        /* ===== SEARCH ===== */
+
+        .search-wrap {
+            padding: 12px;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 25px;
+            border: 2px solid #00a9e0;
+            background: #001a3a;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-wrap input::placeholder {
+            color: #888;
+        }
+
+        /* ===== CATEGORIES - DSTV BOUQUET STYLE ===== */
+
+        .bouquet-title {
+            padding: 10px 14px 6px;
+            font-size: 14px;
+            font-weight: 900;
+            color: #00c6ff;
+            letter-spacing: 1px;
+        }
+
+        .cat-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 0 12px 8px;
+            scrollbar-width: none;
+        }
+
+        .cat-row::-webkit-scrollbar { display: none; }
+
+        .cat-btn {
+            background: #0a2a4d;
+            color: white;
+            border: 1px solid #1a4a7a;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .cat-btn.active {
+            background: #00a9e0;
+            border-color: #00a9e0;
+            font-weight: 900;
+        }
+
+        .count {
+            padding: 0 16px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* ===== DSTV CHANNEL LIST - LIKE GUIDE ===== */
+
+        .section-title {
+            padding: 16px 14px 8px;
+            font-size: 17px;
+            font-weight: 900;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title span {
+            font-size: 12px;
+            color: #00c6ff;
+            font-weight: bold;
+        }
+
+        /* Trending Horizontal */
+
+        .trend-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 0 12px 10px;
+            scrollbar-width: none;
+        }
+
+        .trend-row::-webkit-scrollbar { display: none; }
+
+        .trend-card {
+            min-width: 145px;
+            background: #001a3a;
+            border: 1px solid #1a4a7a;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .trend-card img {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+        }
+
+        .trend-card h4 {
+            font-size: 13px;
+            margin: 8px 0 2px;
+        }
+
+        .trend-card p {
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        .ch-num-trend {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #00a9e0;
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 3px 7px;
+            border-radius: 10px;
+        }
+
+        /* Main List - DStv Guide Style - LIST NOT GRID */
+
+        .guide-list {
+            padding: 0 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .guide-item {
+            background: #001a3a;
+            border: 1px solid #1a4a7a;
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .guide-item.active {
+            border-color: #00a9e0;
+            background: #003a6e;
+        }
+
+        .guide-num {
+            background: #00a9e0;
+            color: white;
+            font-weight: 900;
+            font-size: 13px;
+            min-width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .guide-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        .guide-info {
+            flex: 1;
+        }
+
+        .guide-info h3 {
+            font-size: 14px;
+        }
+
+        .guide-info p {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 2px;
+        }
+
+        .guide-info small {
+            font-size: 11px;
+            color: #00c6ff;
+        }
+
+        .guide-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .guide-right .live-tag {
+            background: #ff0000;
+            color: white;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .guide-right .fav-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            display: block;
+            margin: 6px 0 0 auto;
+        }
+
+        /* Grid for Favs / Recent - Keep Grid */
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 10px 12px;
+        }
+
+        .channel {
+            background: #001a3a;
+            border-radius: 14px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #1a4a7a;
+            position: relative;
+        }
+
+        .channel.active {
+            border-color: #00a9e0;
+            background: #003a6e;
+        }
+
+        .channel img {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+        }
+
+        .channel h3 {
+            font-size: 12px;
+            margin: 6px 0 2px;
+        }
+
+        .channel p {
+            font-size: 10px;
+            color: #aaa;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 5px;
+            right: 7px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* CONTACT */
+
+        .contact-row {
+            display: flex;
+            gap: 10px;
+            padding: 12px;
+        }
+
+        .contact-row a {
+            flex: 1;
+            text-align: center;
+            padding: 12px 4px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .wa { background: #25D366; }
+        .tg { background: #0088cc; }
+        .fb { background: #1877F2; }
+        .tt { background: #222; border: 1px solid #555; }
+
+        /* FOOTER */
+
+        footer {
+            background: #001a3a;
+            padding: 20px 16px 90px;
+            text-align: center;
+            border-top: 3px solid #00a9e0;
+            margin-top: 10px;
+        }
+
+        footer h4 {
+            font-size: 20px;
+        }
+
+        footer h4 span {
+            color: #00a9e0;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #aaa;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .donate-btn {
+            display: inline-block;
+            background: #00a9e0;
+            color: white;
+            padding: 12px 26px;
+            border-radius: 25px;
+            font-weight: 900;
+            text-decoration: none;
+            margin-top: 14px;
+        }
+
+        .float-wa {
+            position: fixed;
+            bottom: 18px;
+            right: 14px;
+            background: #25D366;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            text-decoration: none;
+            z-index: 600;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+        }
+
+        /* View Toggle */
+
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+            padding: 0 12px;
+        }
+
+        .view-toggle button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #1a4a7a;
+            background: #001a3a;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .view-toggle button.active {
+            background: #00a9e0;
+            border-color: #00a9e0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MOVING TEXT ON TOP -->
+
+    <div class="moving-top">
+        <div class="moving-text">
+            🎄 MERRY CHRISTMAS & HAPPY NEW YEAR 2027 🎆 From Kibando Tech Community ❤️ Thank You For Supporting Us! • 📺 74 Channels Free • ⚽ Live Scores • 💬 WhatsApp 0750333233 •
+        </div>
+    </div>
+
+    <!-- DSTV HEADER -->
+
+    <div class="dstv-header">
+        <div class="dstv-logo">
+            <div class="dstv-icon">K</div>
+            <div>
+                <h1>KIBANDO <span>TV</span></h1>
+                <p> • PREMIUM</p>
+            </div>
+        </div>
+        <div class="dstv-right">
+            <div class="time-box" id="clock">--:--</div>
+            <p>74 Channels • FREE</p>
+        </div>
+    </div>
+
+    <!-- DSTV NAV -->
+
+    <div class="dstv-nav">
+        <button class="active" onclick="document.getElementById('guideList').scrollIntoView({behavior:'smooth'})">📺 Live TV</button>
+        <button onclick="document.getElementById('trendingGrid').scrollIntoView({behavior:'smooth'})">🔥 Trending</button>
+        <button onclick="showFavourites()">❤️ Favourites</button>
+        <button onclick="document.getElementById('recentGrid').scrollIntoView({behavior:'smooth'})">🕒 Recent</button>
+        <button onclick="window.location.href='radio.html'">📻 Radio</button>
+    </div>
+
+    <!-- HERO -->
+
+    <div class="dstv-hero">
+        <small>● LIVE NOW •</small>
+        <h2>Welcome to Kibando TV</h2>
+        <p>Your premium TV guide - 74 Channels. Tap any channel below to watch instantly.</p>
+        <div class="hero-buttons">
+            <button class="btn-blue" onclick="document.getElementById('guideList').scrollIntoView({behavior:'smooth'})">▶ WATCH TV</button>
+            <a class="btn-white-dstv" href="https://wa.me/256750333233?text=Hello%20Kibando%20TV%2C%20please%20add%20this%20channel%3A%20" target="_blank">💬 Request</a>
+        </div>
+    </div>
+
+    <!-- LIVE SCORES -->
+
+    <div class="ticker-box">
+        <div class="ticker-text" id="liveScoresText">⚽ Loading Live Scores Today... Please wait...</div>
+    </div>
+
+    <!-- PLAYER -->
+
+    <div class="player-wrap">
+        <div class="player-card">
+            <video id="myVideo" controls autoplay playsinline></video>
+            <div class="epg-box">
+                <div>
+                    <h3 id="nowPlaying">▶️ Tap a channel below to watch</h3>
+                    <p id="nowInfo">Now Showing • Kibando TV • HD</p>
+                </div>
+                <div class="epg-ch" id="nowChNum">CH --</div>
+            </div>
+            <div class="player-btns">
+                <button class="btn-play-dstv" onclick="document.getElementById('myVideo').play()">▶ PLAY</button>
+                <button class="btn-full-dstv" onclick="document.getElementById('myVideo').requestFullscreen()">⛶ FULL</button>
+                <button class="btn-stop-dstv" onclick="stopVideo()">⏹ STOP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-wrap">
+        <input type="text" id="searchBox" placeholder="🔍 Search channel or number... e.g. 101, BBC" onkeyup="filterChannels()">
+    </div>
+
+    <!-- BOUQUET / CATEGORIES -->
+
+    <div class="bouquet-title">📦 BOUQUET • CHOOSE CATEGORY</div>
+
+    <div class="cat-row">
+        <button class="cat-btn active" onclick="setCategory('All', this)">✨ All (74)</button>
+        <button class="cat-btn" onclick="setCategory('Uganda', this)">🇺🇬 Uganda</button>
+        <button class="cat-btn" onclick="setCategory('News', this)">📰 News</button>
+        <button class="cat-btn" onclick="setCategory('Sports', this)">⚽ Sports</button>
+        <button class="cat-btn" onclick="setCategory('Movies', this)">🎬 Movies</button>
+        <button class="cat-btn" onclick="setCategory('Kids', this)">👶 Kids</button>
+        <button class="cat-btn" onclick="setCategory('Entertainment', this)">🎭 Entertainment</button>
+        <button class="cat-btn" onclick="setCategory('Gospel', this)">⛪ Gospel</button>
+        <button class="cat-btn" onclick="setCategory('Comedy', this)">😂 Comedy</button>
+        <button class="cat-btn" onclick="setCategory('Music', this)">🎵 Music</button>
+    </div>
+
+    <div class="count" id="countText">Showing 74 channels</div>
+
+    <!-- VIEW TOGGLE -->
+
+    <div class="view-toggle">
+        <button id="btnList" class="active" onclick="setView('list')">📋 TV List View</button>
+        <button id="btnGrid" onclick="setView('grid')">🔲 TV Grid View</button>
+    </div>
+
+    <!-- TRENDING -->
+
+    <div class="section-title">🔥 Trending Now <span>Most Watched</span></div>
+
+    <div class="trend-row" id="trendingGrid"></div>
+
+    <!-- FAVOURITES -->
+
+    <div class="section-title">❤️ My Favourites <span>Saved</span></div>
+
+    <div class="grid" id="favGrid"></div>
+
+    <!-- RECENT -->
+
+    <div class="section-title">🕒 Recently Watched <span>History</span></div>
+
+    <div class="grid" id="recentGrid"></div>
+
+    <!-- TV GUIDE - DSTV LIST -->
+
+    <div class="section-title">📺 TV Guide - All Channels <span id="countText2">74 Channels</span></div>
+
+    <div class="guide-list" id="guideList"></div>
+
+    <div class="grid" id="channelGrid" style="display:none;"></div>
+
+    <!-- CONTACT -->
+
+    <div class="section-title">💬 Follow Us</div>
+
+    <div class="contact-row">
+        <a class="wa" href="https://wa.me/256750333233" target="_blank">💬<br>WhatsApp</a>
+        <a class="tg" href="https://t.me/kibandotech24" target="_blank">✈️<br>Telegram</a>
+        <a class="fb" href="">📘<br>Facebook</a>
+        <a class="tt" href="">🎵<br>TikTok</a>
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h4>📺 KIBANDO <span>TV</span></h4>
+        <p>Revolunazing Your Digital Experience<br>© 2026 | Kibando TV</p>
+    
+        <p>💬 WhatsApp: 0750333233 | ✈️ Telegram: @kibandotech24</p>
+        <a class="donate-btn" href="https://wa.me/256781642405">❤️ Donate To Support Us</a>
+        <br><br>
+        <a href="radio.html" style="color:#25D366; font-weight:bold;">📻 Listen To Radio →</a>
+    </footer>
+
+    <a class="float-wa" href="https://wa.me/256750333233" target="_blank">💬</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+    <script>
+
+        // KIBANDO TV - DSTV LAYOUT - 74 CHANNELS - CH 101 TO 174
+
+        const CHANNELS = [
+
+            { name: "KBS TV", category: "Uganda", logo: "https://ui-avatars.com/api/?name=KBS&background=FF0000&color=fff&bold=true&size=120", link: "https://kbstv.co.ug/live/abr/master.m3u8" },
+            { name: "Wan Luo TV", category: "Uganda", logo: "https://ui-avatars.com/api/?name=LUO&background=FF6600&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/luotv-flussonic/index.m3u8" },
+            { name: "Spark TV", category: "Entertainment", logo: "https://ui-avatars.com/api/?name=SPARK&background=FF1493&color=fff&bold=true&size=120", link: "https://ams-2629.antmedia.cloud/LiveApp/streams/spark2026_adaptive.m3u8" },
+            { name: "TV West", category: "Uganda", logo: "https://ui-avatars.com/api/?name=WEST&background=008000&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/tvwest-flussonic/index.m3u8" },
+            { name: "Bukedde TV1", category: "Uganda", logo: "https://ui-avatars.com/api/?name=B1&background=FF0000&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/bukedde1flussonic/index.m3u8" },
+            { name: "Bukedde TV2", category: "Uganda", logo: "https://ui-avatars.com/api/?name=B2&background=CC0000&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/bukedde2flussonic/index.m3u8" },
+            { name: "BTV", category: "Uganda", logo: "https://ui-avatars.com/api/?name=BTV&background=0000FF&color=fff&bold=true&size=120", link: "https://streamfi-alphadgtl1.zettawiseroutes.com:8181/hls/stream.m3u8" },
+            { name: "Afrobeat TV", category: "Music", logo: "https://ui-avatars.com/api/?name=AFRO&background=FFA500&color=000&bold=true&size=120", link: "https://stream.ecable.tv/afrobeats/index.m3u8" },
+            { name: "BBC News TV", category: "News", logo: "https://ui-avatars.com/api/?name=BBC&background=BB0000&color=fff&bold=true&size=120", link: "https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8" },
+            { name: "GOD TV", category: "Gospel", logo: "https://ui-avatars.com/api/?name=GOD&background=FFD700&color=000&bold=true&size=120", link: "https://cdn.pishow.tv/ott/live/1391/master.m3u8" },
+            { name: "Talk Sport TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=TALK&background=00AA00&color=fff&bold=true&size=120", link: "https://tvsen6.aynaott.com/talkSPORT/index.m3u8" },
+            { name: "Movie TV", category: "Movies", logo: "https://ui-avatars.com/api/?name=MOVIE&background=FF0000&color=fff&bold=true&size=120", link: "https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8" },
+            { name: "Golf TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=GOLF&background=008000&color=fff&bold=true&size=120", link: "https://dash4.antik.sk/live/test_golf_channel/playlist.m3u8" },
+            { name: "NBC TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=NBC&background=0000FF&color=fff&bold=true&size=120", link: "https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008" },
+            { name: "Red Bull TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=RED&background=0000AA&color=fff&bold=true&size=120", link: "https://1a3566cb46914c5499fbc86fbc4ac87e.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-932-WORBUKENFAST-WHALETVPLUS/932/whaletvplus/hls/master/playlist.m3u8" },
+            { name: "Sky Sport24 TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=SKY24&background=FF0000&color=fff&bold=true&size=120", link: "https://content.uplynk.com/channel/ff809e6d9ec34109abfb333f0d4444b5.m3u8" },
+            { name: "W Sport TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=W&background=FF1493&color=fff&bold=true&size=120", link: "http://88.212.7.14/live/wsport_atk/index.m3u8" },
+            { name: "Women Sport TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=WOMEN&background=FF69B4&color=fff&bold=true&size=120", link: "https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network.m3u8" },
+            { name: "beIN Sports 3", category: "Sports", logo: "https://ui-avatars.com/api/?name=beIN3&background=00AA00&color=fff&bold=true&size=120", link: "http://27.124.71.27/beIN_Sports_3/index.m3u8" },
+            { name: "beIN Sports TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=beIN&background=008000&color=fff&bold=true&size=120", link: "http://27.124.71.27/beIN_Sports_2/index.m3u8" },
+            { name: "K Sport2 TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=K2&background=FF6600&color=fff&bold=true&size=120", link: "http://27.124.71.27/beIN_Sports_1/index.m3u8" },
+            { name: "MUN United TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=MUN&background=FF0000&color=fff&bold=true&size=120", link: "https://fastly.live.brightcove.com/6374054671112/eu-west-1/6058004203001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiYXplMnp5LmVncmVzcy55ODN1ZWIiLCJhY2NvdW50X2lkIjoiNjA1ODAwNDIwMzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU4MDA0MjAzMDAxIl0sImp0aSI6IjYzNzQwNTQ2NzExMTIifQ.3FmuTna3DAmY7xlhK5fk6LMrosrtrR5VsU2QOgYO5y4/playlist-hls.m3u8" },
+            { name: "Toroo TV", category: "Uganda", logo: "https://ui-avatars.com/api/?name=TOROO&background=008000&color=fff&bold=true&size=120", link: "https://media.hydeinnovations.com/Tooro_TV-srt/index.m3u8" },
+            { name: "Glorious TV", category: "Gospel", logo: "https://ui-avatars.com/api/?name=GLORY&background=FFD700&color=000&bold=true&size=120", link: "https://gttv-cdn.cybercdn.live/GTTV/Live/playlist.m3u8" },
+            { name: "NTV Uganda", category: "Uganda", logo: "https://ui-avatars.com/api/?name=NTV&background=0000FF&color=fff&bold=true&size=120", link: "https://ntv.co.ug/live-tv" },
+            { name: "Kid TV", category: "Kids", logo: "https://ui-avatars.com/api/?name=KID&background=FF6600&color=fff&bold=true&size=120", link: "https://c.mjh.nz/abc-kids.m3u8" },
+            { name: "ABC News", category: "News", logo: "https://ui-avatars.com/api/?name=ABC&background=000000&color=fff&bold=true&size=120", link: "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8" },
+            { name: "Fox Sport News", category: "Sports", logo: "https://ui-avatars.com/api/?name=FOX&background=0000FF&color=fff&bold=true&size=120", link: "https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8" },
+            { name: "Sky Racing TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=SKY&background=FF0000&color=fff&bold=true&size=120", link: "https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8" },
+            { name: "K Action Movie TV", category: "Movies", logo: "https://ui-avatars.com/api/?name=KACTION&background=CC0000&color=fff&bold=true&size=120", link: "https://amg01076-lightningintern-actionhollywood-samsungau-rs69y.amagi.tv/playlist/amg01076-lightningintern-actionhollywood-samsungau/playlist.m3u8" },
+            { name: "K Comedy TV", category: "Comedy", logo: "https://ui-avatars.com/api/?name=KCOMEDY&background=FFCC00&color=000&bold=true&size=120", link: "https://drybar-drybarcomedy-1-au.samsung.wurl.tv/playlist.m3u8" },
+            { name: "K Cartoon TV", category: "Kids", logo: "https://ui-avatars.com/api/?name=KCARTOON&background=00BFFF&color=fff&bold=true&size=120", link: "https://lightning-fnf-samsungaus.amagi.tv/playlist.m3u8" },
+            { name: "Trace Urban Music", category: "Music", logo: "https://ui-avatars.com/api/?name=TRACE&background=FF0000&color=fff&bold=true&size=120", link: "https://lightning-traceurban-samsungau.amagi.tv/playlist.m3u8" },
+            { name: "News 24", category: "News", logo: "https://ui-avatars.com/api/?name=N24&background=FF0000&color=fff&bold=true&size=120", link: "https://skynewsau-live-premium.akamaized.net/hls/live/2105306/skynewsextra/live_540p.m3u8" },
+            { name: "Sport Lifting TV", category: "Sports", logo: "https://ui-avatars.com/api/?name=LIFT&background=008000&color=fff&bold=true&size=120", link: "https://rightsboosterltd-scl-1-be.samsung.wurl.tv/playlist.m3u8" },
+            { name: "Cartoon Zone", category: "Kids", logo: "https://ui-avatars.com/api/?name=ZONE&background=FF6600&color=fff&bold=true&size=120", link: "https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8" },
+            { name: "Art TV", category: "Gospel", logo: "https://ui-avatars.com/api/?name=ART&background=800080&color=fff&bold=true&size=120", link: "https://stream.hydeinnovations.com/arktv-international/index.fmp4.m3u8" },
+            { name: "FIFA+", category: "Sports", logo: "https://i.ibb.co/C5Mh1bBb/1781203368-channels4-profile-jpg.jpg", link: "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8" },
+            { name: "CBS News 24/7", category: "News", logo: "https://i.ibb.co/JWc51Xg2/1780931832-CBSNews247-Channel-1080x1080-Hero-Square-map5q9ad-png.png", link: "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8" },
+            { name: "Galaxy TV", category: "Uganda", logo: "https://i.ibb.co/398MBntF/1765357251-Screenshot-From-2025-12-10-11-59-53-png.png", link: "https://livestream.galaxytv.ug/jikonkone/playlist.m3u8" },
+            { name: "EBS Cinema", category: "Movies", logo: "https://i.ibb.co/G3vL63Yr/1770844803-image-2020-10-19-143300-png.png", link: "https://rpn.bozztv.com/ebstv/ebscinema/index.m3u8" },
+            { name: "EWTN", category: "Gospel", logo: "https://i.ibb.co/xqXwWYV5/1770843040-ewtn-jpg.jpg", link: "https://cdn3.wowza.com/1/YW5wSWZiRGd2eFlU/bGV0aVBq/hls/live/playlist.m3u8" },
+            { name: "Citizen TV", category: "News", logo: "https://wildlifedirect.org/wp-content/uploads/2020/03/Citizen-TV-Logos.jpg", link: "https://live-onesignal.royalmedia.co.ke/live/jgB35emfPsiW5aFjKJjbjg.m3u8" },
+            { name: "Fort TV", category: "Uganda", logo: "https://i.ibb.co/fdft9QfW/1770842538-channels4-profile-1-jpg.jpg", link: "https://fort.co-works.org/memfs/87017643-274a-4bc0-a786-7767a0d159c2.m3u8" },
+            { name: "Eternal Life TV", category: "Gospel", logo: "https://i.ibb.co/s5Gvv3K/www-unseen-ug-DDaac-Hc.jpg", link: "https://live-tv.mfc-streaming-service.online/hls/orion_west.m3u8" },
+            { name: "DW", category: "News", logo: "https://static.dw.com/image/69105246_605.jpg", link: "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/stream04/streamPlaylist.m3u8" },
+            { name: "KBS TV Uganda", category: "Uganda", logo: "https://i.ibb.co/6Jy7HQkX/1790549649-kbs-logo-png.png", link: "https://kbstv.co.ug/live/abr/master.m3u8" },
+            { name: "Ramogi TV", category: "News", logo: "https://i.ibb.co/QFBt5ZSY/1780933823-ramogitv-jpg.jpg", link: "https://live-onesignal.royalmedia.co.ke/live/-gEXRHc6nSl5aFegh5MrOg.m3u8" },
+            { name: "EBS TV Ethiopia", category: "Entertainment", logo: "https://i.ibb.co/4RBQgdr8/1770844742-images-2-jpeg.jpg", link: "https://rpn.bozztv.com/ebstv/ebstv/index.m3u8" },
+            { name: "GOD TV US", category: "Gospel", logo: "https://i.ibb.co/9wgTGNf/gotv-spotlight.png", link: "https://ott.god.tv/live/us/master.m3u8" },
+            { name: "Sudan TV", category: "News", logo: "https://i.ibb.co/LzKZYwfX/1770843848-png-clipart-sudan-tv-television-channel-broadcasting-broadcasting-miscellaneous-televisio.webp", link: "https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8" },
+            { name: "Fox News", category: "News", logo: "https://i.ibb.co/hFfpfB83/1780931636-51-Du-C9sj-Nm-L-h1-png.png", link: "https://247preview.foxnews.com/hls/live/2020027/fncv3preview/primary.m3u8" },
+            { name: "EBS Musika", category: "Music", logo: "https://i.ibb.co/7xtYhVXd/1770844917-Ebs-music-logo-jpg.jpg", link: "https://rpn.bozztv.com/ebstv/ebsmusika/index.m3u8" },
+            { name: "GCMX TV", category: "Gospel", logo: "https://i.ibb.co/qMszc8Z5/1770843610-gcmxwebsitelogo-png.png", link: "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_018/Stream/playlist.m3u8" },
+            { name: "Iran International", category: "News", logo: "https://i.ibb.co/mCwpmwY9/1780933303-iran-international-tv-jpg.jpg", link: "https://live.playstop.me/1816184091/index.m3u8" },
+            { name: "TOP Barca", category: "Sports", logo: "https://images-2.rakuten.tv/storage/global-live-channel/translation/artwork/7c59e962-086b-4d64-afb3-7f83ca8c3377-width200-quality90.jpeg", link: "https://amg17560-fcb-amg17560c1-rakuten-uk-4891.playouts.now.amagi.tv/playlist/amg17560-fcbarcelona-topbarcaenglish-rakutenuk/playlist.m3u8" },
+            { name: "World of Freesports", category: "Sports", logo: "https://i.imgur.com/lta5Mog.png", link: "https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8" },
+            { name: "Alpha Digital", category: "Uganda", logo: "https://i.imgur.com/sLt242H.png", link: "https://streamfi-alphatvdgtl1.zettawiseroutes.com:8181/hls/stream.m3u8" },
+            { name: "BTV Uganda", category: "Uganda", logo: "https://i.imgur.com/rcHZ1al.png", link: "https://streamfi-alphadgtl1.zettawiseroutes.com:8181/hls/stream.m3u8" },
+            { name: "Tayari West TV", category: "Uganda", logo: "https://i.imgur.com/tbnOtUZ.jpeg", link: "https://stream.hydeinnovations.com/tarari-west/index.m3u8" },
+            { name: "beIN SPORTS XTRA", category: "Sports", logo: "https://i.ibb.co/HT49GPmB/XTRA-2.png", link: "https://bein-xtra-bein.amagi.tv/playlist.m3u8" },
+            { name: "Super Simple Songs", category: "Kids", logo: "https://i.imgur.com/3k4F7O9.png", link: "https://janson-supersimplesongs-1-us.roku.wurl.tv/playlist.m3u8" },
+            { name: "3ABN Kids", category: "Kids", logo: "https://i.imgur.com/z3npqO1.png", link: "https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8" },
+            { name: "Epic Kids Digital", category: "Kids", logo: "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GUBBARE/images/LOGO_HD/image.png", link: "https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8" },
+            { name: "ABC News (Australia)", category: "News", logo: "https://ugaflix.com/upload/TV%20Images/ABC%20(USA).jpg", link: "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index_5.m3u8" },
+            { name: "BBC News", category: "News", logo: "https://ugaflix.com/upload/images/bbc_news_logo.jpg", link: "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv10/b=1604032/main.m3u8" },
+            { name: "CNN International", category: "News", logo: "https://ugaflix.com/upload/TV%20Images/CNN%20International.jpg", link: "https://d3bp6dwmpbdajl.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/acfcb44c-dfe3-47c6-95e3-ff2a24e7da47/0.m3u8" },
+            { name: "Bloomberg TV", category: "News", logo: "https://ugaflix.com/upload/TV%20Images/Bloomberg%20(USA).jpg", link: "https://liveprodusphoenixeast.global.ssl.fastly.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-03-0Yn1cQZHOtP_live.m3u8" },
+            { name: "Sky Sports", category: "Sports", logo: "https://ugaflix.com/upload/TV%20Images/Sky%20Sports%20(United%20Kingdom).jpg", link: "https://af7a8b4e.wurl.com/manifest/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/a050e3ee-5299-4120-8f4c-618cb2d31858/2.m3u8" },
+            { name: "Miami TV DJ", category: "Music", logo: "https://ugaflix.com/upload/TV%20Images/Miami%20TV%20Autoshow%20(USA).jpg", link: "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2aa8acf44_1/chunklist.m3u8" },
+            { name: "kronehit tv", category: "Music", logo: "https://ugaflix.com/upload/TV%20Images/kronehit%20tv.jpg", link: "https://bitcdn-kronehit.bitmovin.com/v2/hls/chunklist_b3128000.m3u8" },
+            { name: "Activa TV", category: "Entertainment", logo: "https://ugaflix.com/upload/TV%20Images/ActivaTV.jpg", link: "https://streamtv.mediasector.es/hls/activatv/1_2/index.m3u8" },
+            { name: "WSJN-CD", category: "Entertainment", logo: "https://ugaflix.com/upload/TV%20Images/WSJN-CD%20(USA).jpg", link: "https://2-fss-1.themediacdn.com/pl_122/206280-3059514-1/chunklist.m3u8" },
+            { name: "Cornerstone TV", category: "Gospel", logo: "https://ugaflix.com/upload/TV%20Images/Cornerstone%20(USA).jpg", link: "https://2-fss-2.streamhoster.com/pl_138/200226-1359204-1/chunklist.m3u8" },
+
+        ];
+
+        // Assign DStv Channel Numbers 101 to 174
+        CHANNELS.forEach((c, i) => { c.chNum = 101 + i; });
+
+        const TRENDING_NAMES = ["Bukedde TV1", "KBS TV", "FIFA+", "Galaxy TV", "BBC News", "CNN International", "beIN SPORTS XTRA", "Sky Sports"];
+
+        var video = document.getElementById('myVideo');
+        var hls;
+        var currentCategory = 'All';
+        var currentView = 'list';
+
+        // Clock
+        function updateClock() {
+            var now = new Date();
+            var h = String(now.getHours()).padStart(2, '0');
+            var m = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').innerText = h + ':' + m + ' EAT';
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function getUgandaDate(offsetDays) {
+            var now = new Date();
+            var ugandaTime = new Date(now.getTime() + (3 * 60 * 60 * 1000) + (offsetDays * 24 * 60 * 60 * 1000));
+            var year = ugandaTime.getUTCFullYear();
+            var month = String(ugandaTime.getUTCMonth() + 1).padStart(2, '0');
+            var day = String(ugandaTime.getUTCDate()).padStart(2, '0');
+            return year + month + day;
+        }
+
+        async function loadLiveScores() {
+            var box = document.getElementById('liveScoresText');
+            var datesToCheck = [getUgandaDate(-1), getUgandaDate(0)];
+            try {
+                var leagues = ['uga.1','uga.2','eng.1','eng.2','esp.1','ita.1','ger.1','fra.1','ned.1','por.1','bel.1','tur.1','sco.1','uefa.champions','uefa.europa','uefa.europa.conf','caf.champions','caf.confed','usa.1','bra.1'];
+                var allGames = [];
+                for (var d = 0; d < datesToCheck.length; d++) {
+                    var today = datesToCheck[d];
+                    for (var i = 0; i < leagues.length; i++) {
+                        var league = leagues[i];
+                        var url = 'https://site.api.espn.com/apis/site/v2/sports/soccer/' + league + '/scoreboard?dates=' + today;
+                        var res = await fetch(url);
+                        var data = await res.json();
+                        if (data.events) {
+                            data.events.forEach(ev => {
+                                var state = ev.status.type.state;
+                                if (state !== 'in') { return; }
+                                var home = ev.competitions[0].competitors[0];
+                                var away = ev.competitions[0].competitors[1];
+                                var homeName = home.team.shortDisplayName;
+                                var awayName = away.team.shortDisplayName;
+                                var homeScore = home.score || '0';
+                                var awayScore = away.score || '0';
+                                var status = ev.status.displayClock || ev.status.type.shortDetail || 'LIVE';
+                                var text = '🔴 LIVE: ' + homeName + ' ' + homeScore + ' - ' + awayScore + ' ' + awayName + ' (' + status + ') • ';
+                                if (!allGames.includes(text)) { allGames.push(text); }
+                            });
+                        }
+                    }
+                }
+                if (allGames.length > 0) {
+                    box.innerHTML = '⚽ LIVE TODAY: <span>' + allGames.join(' ') + '</span>';
+                } else {
+                    box.innerHTML = '⚽ No live games right now • Come back later • Kibando TV';
+                }
+            } catch (e) {
+                box.innerHTML = '⚽ No live games right now • Come back later • Kibando TV';
+            }
+        }
+
+        loadLiveScores();
+        setInterval(loadLiveScores, 30000);
+
+        function getFavs() {
+            try { return JSON.parse(localStorage.getItem('kibando_favs') || '[]'); } catch (e) { return []; }
+        }
+
+        function getRecent() {
+            try { return JSON.parse(localStorage.getItem('kibando_recent') || '[]'); } catch (e) { return []; }
+        }
+
+        function setView(view) {
+            currentView = view;
+            document.getElementById('btnList').classList.toggle('active', view === 'list');
+            document.getElementById('btnGrid').classList.toggle('active', view === 'grid');
+            document.getElementById('guideList').style.display = view === 'list' ? 'flex' : 'none';
+            document.getElementById('channelGrid').style.display = view === 'grid' ? 'grid' : 'none';
+            renderChannels();
+        }
+
+        function makeGridCard(ch) {
+            var div = document.createElement('div');
+            div.className = 'channel';
+            var favs = getFavs();
+            var isFav = favs.includes(ch.name) ? '❤️' : '🤍';
+            div.innerHTML = `<button class="heart-btn" onclick="toggleFav(event, '${ch.name}')">${isFav}</button><div style="font-size:10px;color:#00c6ff;font-weight:900;">CH ${ch.chNum}</div><img src="${ch.logo}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(ch.name)}&background=333&color=fff'"><h3>${ch.name}</h3><p>${ch.category}</p><span style="background:#ff0000;color:white;font-size:9px;padding:2px 7px;border-radius:10px;">● LIVE</span>`;
+            div.onclick = () => playChannel(ch, div);
+            return div;
+        }
+
+        function makeGuideItem(ch) {
+            var div = document.createElement('div');
+            div.className = 'guide-item';
+            var favs = getFavs();
+            var isFav = favs.includes(ch.name) ? '❤️' : '🤍';
+            div.innerHTML = `
+                <div class="guide-num">${ch.chNum}</div>
+                <img class="guide-logo" src="${ch.logo}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(ch.name)}&background=333&color=fff'">
+                <div class="guide-info">
+                    <h3>${ch.name}</h3>
+                    <p>${ch.category} • HD</p>
+                    <small>▶ Now Showing: Live • Next: Live TV</small>
+                </div>
+                <div class="guide-right">
+                    <span class="live-tag">● LIVE</span>
+                    <button class="fav-btn" onclick="toggleFav(event, '${ch.name}')">${isFav}</button>
+                </div>
+            `;
+            div.onclick = (e) => { if(e.target.className !== 'fav-btn') playChannel(ch, div); };
+            return div;
+        }
+
+        function renderChannels() {
+            var guideList = document.getElementById('guideList');
+            var grid = document.getElementById('channelGrid');
+            guideList.innerHTML = '';
+            grid.innerHTML = '';
+            var search = document.getElementById('searchBox').value.toLowerCase();
+            var filtered = CHANNELS.filter(ch => {
+                var matchCat = (currentCategory === 'All' || ch.category === currentCategory);
+                var matchSearch = ch.name.toLowerCase().includes(search) || String(ch.chNum).includes(search);
+                return matchCat && matchSearch;
+            });
+            document.getElementById('countText').innerText = "Showing " + filtered.length + " channels" + (currentCategory !== 'All' ? " - " + currentCategory : "");
+            document.getElementById('countText2').innerText = filtered.length + " Channels";
+            filtered.forEach((ch) => {
+                guideList.appendChild(makeGuideItem(ch));
+                grid.appendChild(makeGridCard(ch));
+            });
+            if (filtered.length === 0) {
+                guideList.innerHTML = '<p style="text-align:center; padding:20px;">No channel found 😢</p>';
+            }
+            renderExtra();
+        }
+
+        function renderExtra() {
+            var tGrid = document.getElementById('trendingGrid');
+            tGrid.innerHTML = '';
+            CHANNELS.filter(c => TRENDING_NAMES.includes(c.name)).forEach(c => {
+                var d = document.createElement('div');
+                d.className = 'trend-card';
+                d.innerHTML = `<div class="ch-num-trend">CH ${c.chNum}</div><img src="${c.logo}"><h4>${c.name}</h4><p>${c.category}</p><span style="background:#ff0000;color:white;font-size:9px;padding:3px 8px;border-radius:10px;">● LIVE</span>`;
+                d.onclick = () => playChannel(c, d);
+                tGrid.appendChild(d);
+            });
+
+            var fGrid = document.getElementById('favGrid');
+            fGrid.innerHTML = '';
+            var favs = getFavs();
+            var favChannels = CHANNELS.filter(c => favs.includes(c.name));
+            if (favChannels.length === 0) {
+                fGrid.innerHTML = '<p style="grid-column:1/4; text-align:center; padding:15px; color:#aaa; font-size:13px;">No favourites yet. Tap 🤍 on any channel to save it here ❤️</p>';
+            } else {
+                favChannels.forEach(c => fGrid.appendChild(makeGridCard(c)));
+            }
+
+            var rGrid = document.getElementById('recentGrid');
+            rGrid.innerHTML = '';
+            var recents = getRecent();
+            var recentChannels = [];
+            recents.forEach(name => {
+                var found = CHANNELS.find(c => c.name === name);
+                if (found) recentChannels.push(found);
+            });
+            if (recentChannels.length === 0) {
+                rGrid.innerHTML = '<p style="grid-column:1/4; text-align:center; padding:15px; color:#aaa; font-size:13px;">You have not watched yet. Tap a channel to start 🕒</p>';
+            } else {
+                recentChannels.forEach(c => rGrid.appendChild(makeGridCard(c)));
+            }
+        }
+
+        function toggleFav(e, name) {
+            e.stopPropagation();
+            var favs = getFavs();
+            if (favs.includes(name)) { favs = favs.filter(f => f !== name); } else { favs.push(name); }
+            localStorage.setItem('kibando_favs', JSON.stringify(favs));
+            renderChannels();
+        }
+
+        function showFavourites() {
+            document.getElementById('favGrid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderChannels();
+        }
+
+        function filterChannels() {
+            renderChannels();
+        }
+
+        function playChannel(ch, element) {
+            document.querySelectorAll('.guide-item, .channel').forEach(c => c.classList.remove('active'));
+            if (element) element.classList.add('active');
+            document.getElementById('nowPlaying').innerText = "▶️ Now Playing: " + ch.name;
+            document.getElementById('nowInfo').innerText = "CH " + ch.chNum + " • " + ch.category + " • Now Showing: Live";
+            document.getElementById('nowChNum').innerText = "CH " + ch.chNum;
+            var recents = getRecent();
+            recents = [ch.name, ...recents.filter(r => r !== ch.name)].slice(0, 6);
+            localStorage.setItem('kibando_recent', JSON.stringify(recents));
+            if (ch.link.includes('.m3u8')) {
+                if (Hls.isSupported()) {
+                    if (hls) hls.destroy();
+                    hls = new Hls();
+                    hls.loadSource(ch.link);
+                    hls.attachMedia(video);
+                    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+                }
+                else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                    video.src = ch.link;
+                    video.play();
+                }
+            } else {
+                if (hls) hls.destroy();
+                video.src = ch.link;
+                video.play();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderExtra();
+        }
+
+        function stopVideo() {
+            video.pause();
+            if (hls) hls.destroy();
+            video.removeAttribute('src');
+            video.load();
+            document.getElementById('nowPlaying').innerText = "⏹ Stopped";
+            document.getElementById('nowChNum').innerText = "CH --";
+        }
+
+        renderChannels();
+
+    </script>
+
+</body>
+</html>
